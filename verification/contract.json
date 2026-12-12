@@ -1,0 +1,8 @@
+{
+  "scope": "无属性的 ASCII 标签子集，流式返回打开、自闭合、关闭和原文文本区间。深度 32，不展开实体或处理 DTD。",
+  "domain": "8 个开始和结束标签名的所有组合，错配不消费。",
+  "mutant": [
+    "    if close { if c.depth == 0 || c.names[c.depth - 1][..] != name { return false; } c.depth -= 1; }",
+    "    if close { if c.depth == 0 || c.names[c.depth - 1][..] == name { return false; } c.depth -= 1; }"
+  ]
+}
