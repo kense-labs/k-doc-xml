@@ -43,5 +43,34 @@ inline fn next_element(c: Cursor&, s: const u8[:], e: Element&) -> bool {
     }
     c.offset = gt + 1; e = Element { name, if close { 2 } else if empty { 1 } else { 0 }, pos, c.offset }; return true;
 }
+inline fn reset(c: Cursor&) { c.offset = 0; c.depth = 0; c.root = false; }
 inline fn complete(c: Cursor&, s: const u8[:]) -> bool { return c.offset == s.len && c.depth == 0 && c.root; }
 inline fn xml_diagnostic(c: Cursor&) -> u8[>..] { return str("byte ", c.offset, " depth ", c.depth); }
+
+fn validate(s: const u8[:]) -> bool {
+    var c = Cursor { .. }; var e = Element { .. };
+    while c.offset < s.len { if !next_element(c, s, e) { return false; } }
+    return complete(c, s);
+}
+
+fn count_elements(s: const u8[:]) -> i64 {
+    var c = Cursor { .. }; var e = Element { .. }; var n: i64 = 0;
+    while c.offset < s.len { if !next_element(c, s, e) { return -1; } n += 1; }
+    return if complete(c, s) { n } else { -1 };
+}
+
+fn unescape_text(s: const u8[:], out: u8[>..]&) -> bool {
+    var i: i64 = 0; let n = s.len;
+    while i < n {
+        if s[i] == '&' {
+            if i + 4 < n && s[i..i + 5] == "&amp;" { out.push('&'); i += 5; continue; }
+            if i + 3 < n && s[i..i + 4] == "&lt;" { out.push('<'); i += 4; continue; }
+            if i + 3 < n && s[i..i + 4] == "&gt;" { out.push('>'); i += 4; continue; }
+            if i + 5 < n && s[i..i + 6] == "&quot;" { out.push('"'); i += 6; continue; }
+            if i + 5 < n && s[i..i + 6] == "&apos;" { out.push('\''); i += 6; continue; }
+            return false;
+        }
+        out.push(s[i]); i += 1;
+    }
+    return true;
+}
