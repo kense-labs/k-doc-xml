@@ -4,5 +4,12 @@
   "mutant": [
     "    if close { if c.depth == 0 || c.names[c.depth - 1][..] != name { return false; } c.depth -= 1; }",
     "    if close { if c.depth == 0 || c.names[c.depth - 1][..] == name { return false; } c.depth -= 1; }"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 65,
+    "prefix": 64,
+    "previousFull": 64,
+    "previousSource": "d8788e86404b7611e3923e272cb84c73892e2e05",
+    "preservedRowsSha256": "4322e0891babe5cf6e346802a1df4db530293caf570ed7ca4d9b15773541140d"
+  }
 }
