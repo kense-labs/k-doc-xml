@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `d8788e86404b7611e3923e272cb84c73892e2e05`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `02d20efa09f5487114707f430e3cdbe1819585cd`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为无属性的 ASCII 标签子集，流式返回打开、自闭合、关闭和原文文本区间。深度 32，不展开实体或处理 DTD。
-- [独立判据及枚举](model.k) 生成 64 个观察值，期望为真的有 8 个，为假的有 56 个。
+- [独立判据及枚举](model.k) 生成 65 个观察值，期望为真的有 9 个，为假的有 56 个。
 - 输入边界为8 个开始和结束标签名的所有组合，错配不消费。
-- 契约文件 SHA-256 为 `5b30aec9dba2e27a78cb1129ff6e280d77c7563484ae25e18976bf31dd40e83d`。
+- 契约文件 SHA-256 为 `826f32260c51263f29566e3e5a40b7bca9356d0d25f1f3b112f9b32303a44dea`。
 
 ## 结果
 
 ```text
-states: 127 generated, 64 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=63 Evaluate=63
-VERDICT: PASS
 states: 129 generated, 65 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=64 Evaluate=64
+VERDICT: PASS
+states: 131 generated, 66 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=65 Evaluate=65
 VERDICT: PASS
 ```
 
